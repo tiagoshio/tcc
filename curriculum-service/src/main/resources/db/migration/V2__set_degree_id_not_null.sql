@@ -1,1 +1,0 @@
-ALTER TABLE curriculums ALTER COLUMN degree_id SET NOT NULL;
