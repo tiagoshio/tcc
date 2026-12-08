@@ -35,7 +35,7 @@ public class CurriculumServiceImpl implements CurriculumService
 
     @Transactional
     @Override
-    public UUID createCurriculum(CreateCurriculumRequestDto dto)
+    public UUID create(CreateCurriculumRequestDto dto)
     {
         var degree = this.degreeProgramRepository.findById(dto.degreeId())
             .orElseThrow(() -> new NotFoundException("Curso não foi encontrado."));
@@ -61,7 +61,7 @@ public class CurriculumServiceImpl implements CurriculumService
     }
 
     @Override
-    public CurriculumResponseDto getCurriculum(UUID id)
+    public CurriculumResponseDto get(UUID id)
     {
         var curriculum = this.curriculumRepository.findById(id)
             .orElseThrow(() -> new NotFoundException("Currículo não foi encontrado."));

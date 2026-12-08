@@ -7,6 +7,6 @@ import java.util.UUID;
 
 public interface CurriculumService
 {
-    UUID createCurriculum(CreateCurriculumRequestDto dto);
-    CurriculumResponseDto getCurriculum(UUID id);
+    UUID create(CreateCurriculumRequestDto dto);
+    CurriculumResponseDto get(UUID id);
 }

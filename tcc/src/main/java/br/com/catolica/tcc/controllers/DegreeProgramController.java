@@ -21,24 +21,24 @@ public class DegreeProgramController implements URIGenerator
     private final DegreeProgramService degreeProgramService;
 
     @PostMapping
-    public ResponseEntity<Void> createDegree(@RequestBody @Valid CreateDegreeProgramRequestDto dto)
+    public ResponseEntity<Void> create(@RequestBody @Valid CreateDegreeProgramRequestDto dto)
     {
-        var id = degreeProgramService.createDegree(dto);
+        var id = this.degreeProgramService.create(dto);
         var location = generateURI(id);
         return ResponseEntity.created(location).build();
     }
 
     @GetMapping
-    public ResponseEntity<List<DegreeProgramResponseDto>> getDegrees()
+    public ResponseEntity<List<DegreeProgramResponseDto>> getAll()
     {
-        var degrees = degreeProgramService.getDegrees();
+        var degrees = this.degreeProgramService.getAll();
         return ResponseEntity.status(HttpStatus.OK).body(degrees);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<DegreeProgramResponseDto> getDegree(@PathVariable("id") UUID id)
+    public ResponseEntity<DegreeProgramResponseDto> get(@PathVariable("id") UUID id)
     {
-        var degree = degreeProgramService.getDegree(id);
+        var degree = this.degreeProgramService.get(id);
         return ResponseEntity.ok(degree);
     }
 }

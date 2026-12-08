@@ -16,12 +16,12 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class CurriculumController implements URIGenerator
 {
-    private final CurriculumService service;
+    private final CurriculumService curriculumService;
 
     @PostMapping
     public ResponseEntity<Void> createCurriculum(@RequestBody @Valid CreateCurriculumRequestDto dto)
     {
-        var id = service.createCurriculum(dto);
+        var id = this.curriculumService.create(dto);
         var location = generateURI(id);
         return ResponseEntity.created(location).build();
     }
@@ -29,6 +29,6 @@ public class CurriculumController implements URIGenerator
     @GetMapping("/{id}")
     public ResponseEntity<CurriculumResponseDto> getCurriculum(@PathVariable("id") @Valid UUID id)
     {
-        return ResponseEntity.ok(service.getCurriculum(id));
+        return ResponseEntity.ok(this.curriculumService.get(id));
     }
 }

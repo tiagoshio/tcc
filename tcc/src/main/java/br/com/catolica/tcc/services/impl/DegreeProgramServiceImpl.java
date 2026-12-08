@@ -20,13 +20,13 @@ public class DegreeProgramServiceImpl implements DegreeProgramService
     private final DegreeProgramRepository degreeProgramRepository;
 
     @Override
-    public UUID createDegree(CreateDegreeProgramRequestDto dto)
+    public UUID create(CreateDegreeProgramRequestDto dto)
     {
         return degreeProgramRepository.save(degreeProgramMapper.toEntity(dto)).getId();
     }
 
     @Override
-    public List<DegreeProgramResponseDto> getDegrees()
+    public List<DegreeProgramResponseDto> getAll()
     {
         return degreeProgramRepository.findAll()
             .stream()
@@ -35,7 +35,7 @@ public class DegreeProgramServiceImpl implements DegreeProgramService
     }
 
     @Override
-    public DegreeProgramResponseDto getDegree(UUID id)
+    public DegreeProgramResponseDto get(UUID id)
     {
         var degree = degreeProgramRepository.findById(id)
             .orElseThrow(() -> new NotFoundException("Curso não foi encontrado."));

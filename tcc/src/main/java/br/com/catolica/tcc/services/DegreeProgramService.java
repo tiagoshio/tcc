@@ -8,7 +8,7 @@ import java.util.UUID;
 
 public interface DegreeProgramService
 {
-    UUID createDegree(CreateDegreeProgramRequestDto dto);
-    List<DegreeProgramResponseDto> getDegrees();
-    DegreeProgramResponseDto getDegree(UUID id);
+    UUID create(CreateDegreeProgramRequestDto dto);
+    List<DegreeProgramResponseDto> getAll();
+    DegreeProgramResponseDto get(UUID id);
 }
