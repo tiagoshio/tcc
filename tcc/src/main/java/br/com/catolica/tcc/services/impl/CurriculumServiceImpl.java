@@ -4,11 +4,10 @@ import br.com.catolica.tcc.domain.Course;
 import br.com.catolica.tcc.domain.Curriculum;
 import br.com.catolica.tcc.dtos.CreateCurriculumRequestDto;
 import br.com.catolica.tcc.dtos.CurriculumResponseDto;
-import br.com.catolica.tcc.exceptions.ConflictCurriculumTotalNumHoursException;
+import br.com.catolica.tcc.exceptions.TotalNumHoursDontMatchException;
 import br.com.catolica.tcc.exceptions.NotFoundException;
 import br.com.catolica.tcc.mappers.CourseMapper;
 import br.com.catolica.tcc.mappers.CurriculumMapper;
-import br.com.catolica.tcc.repositories.CourseRepository;
 import br.com.catolica.tcc.repositories.CurriculumRepository;
 import br.com.catolica.tcc.repositories.DegreeProgramRepository;
 import br.com.catolica.tcc.services.CurriculumService;
@@ -47,7 +46,7 @@ public class CurriculumServiceImpl implements CurriculumService
 
         if(!this.hoursMatchTotal(courses, dto.totalNumHours()))
         {
-            throw new ConflictCurriculumTotalNumHoursException
+            throw new TotalNumHoursDontMatchException
                 ("A soma da horas das disciplinas não corresponde com a carga horária total da grade.");
         }
 

@@ -2,8 +2,8 @@ package br.com.catolica.tcc.handlers;
 
 import br.com.catolica.tcc.dtos.ErrorResponseDto;
 import br.com.catolica.tcc.dtos.FieldErrorDto;
-import br.com.catolica.tcc.exceptions.ConflictCurriculumTotalNumHoursException;
-import br.com.catolica.tcc.exceptions.CurriculumWithoutCourses;
+import br.com.catolica.tcc.exceptions.OnlyCohortPerDegreeProgramAndEntrySemester;
+import br.com.catolica.tcc.exceptions.TotalNumHoursDontMatchException;
 import br.com.catolica.tcc.exceptions.NotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -37,17 +37,18 @@ public class GlobalExceptionHandler
             .body(new ErrorResponseDto(404, ex.getMessage(), List.of()));
     }
 
-//    @ExceptionHandler(CurriculumWithoutCourses.class)
-//    public ResponseEntity<ErrorResponseDto> handlerCurriculumWithoutCourses(CurriculumWithoutCourses ex)
-//    {
-//        return ResponseEntity
-//            .status(HttpStatus.UNPROCESSABLE_CONTENT)
-//            .body(new ErrorResponseDto(422, ex.getMessage(), List.of()));
-//    }
-
-    @ExceptionHandler(ConflictCurriculumTotalNumHoursException.class)
+    @ExceptionHandler(TotalNumHoursDontMatchException.class)
     public ResponseEntity<ErrorResponseDto> handlerConflictCurriculumTotalNumHoursException
-        (ConflictCurriculumTotalNumHoursException ex)
+        (TotalNumHoursDontMatchException ex)
+    {
+        return ResponseEntity
+            .status(HttpStatus.UNPROCESSABLE_CONTENT)
+            .body(new ErrorResponseDto(422, ex.getMessage(), List.of()));
+    }
+
+    @ExceptionHandler(OnlyCohortPerDegreeProgramAndEntrySemester.class)
+    public ResponseEntity<ErrorResponseDto> handlerOnlyCohortPerDegreeProgramAndEntrySemester
+        (OnlyCohortPerDegreeProgramAndEntrySemester ex)
     {
         return ResponseEntity
             .status(HttpStatus.UNPROCESSABLE_CONTENT)

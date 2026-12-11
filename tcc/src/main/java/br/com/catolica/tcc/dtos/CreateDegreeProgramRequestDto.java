@@ -15,7 +15,7 @@ public record CreateDegreeProgramRequestDto
     )
     String name,
 
-    @NotNull(message = "Quantidade de semestres não pode ser nulo.")
+    @NotNull(message = "Quantidade de semestres não pode ser nula.")
     @Min(value = 4, message = "Quantidade mínima de semestres é 4.")
     Integer numSemesters
 ) {}
