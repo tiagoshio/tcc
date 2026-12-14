@@ -1,0 +1,1 @@
+ALTER TABLE courses ADD COLUMN semester_taken INTEGER NOT NULL;

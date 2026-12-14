@@ -23,5 +23,7 @@ public class Course
     private String name;
 
     @Column(nullable = false)
-    private Integer numHours;
+    private Integer workload;
+
+    private Integer semesterTaken;
 }

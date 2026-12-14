@@ -17,12 +17,12 @@ public class SemesterServiceImpl implements SemesterService
     private final SemesterRepository semesterRepository;
 
     @Override
-    public void createSubsequentSemesters(Semester entrySemester, Integer numSemesters)
+    public void createSubsequentSemesters(Semester entrySemester, Integer durationInSemesters)
     {
         var year = entrySemester.getYear();
         var semester = entrySemester.getSemester();
 
-        for(int i = 1; i < numSemesters; i++)
+        for(int i = 1; i < durationInSemesters; i++)
         {
             if(semester == 2)
             {

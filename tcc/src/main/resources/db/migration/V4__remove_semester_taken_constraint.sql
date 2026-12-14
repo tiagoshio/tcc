@@ -1,0 +1,1 @@
+ALTER TABLE courses ALTER COLUMN semester_taken DROP NOT NULL;

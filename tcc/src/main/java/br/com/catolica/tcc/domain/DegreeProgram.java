@@ -22,5 +22,5 @@ public class DegreeProgram
     private String name;
 
     @Column(nullable = false)
-    private Integer numSemesters;
+    private Integer durationInSemesters;
 }

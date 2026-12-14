@@ -15,7 +15,10 @@ public record CreateCourseRequestDto
     )
     String name,
 
-    @NotNull(message = "Quantidade de horas não pode ser nula.")
-    @Min(value = 1, message = "Quantidade de horas deve ser maior que zero.")
-    Integer numHours
+    @NotNull(message = "Carga horária não pode ser nula.")
+    @Min(value = 1, message = "Carga horária deve ser maior que zero.")
+    Integer workload,
+
+    @Min(value = 1, message = "Semestre que é cursada deve ser maior que zero.")
+    Integer semesterTaken
 ) {}

@@ -24,7 +24,7 @@ public class Curriculum
     private String name;
 
     @Column(nullable = false)
-    private Integer totalNumHours;
+    private Integer totalWorkload;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn

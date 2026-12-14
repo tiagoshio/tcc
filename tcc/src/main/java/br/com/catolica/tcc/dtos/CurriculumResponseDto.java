@@ -6,7 +6,8 @@ import java.util.UUID;
 public record CurriculumResponseDto(
    UUID id,
    String name,
-   Integer totalNumHours,
+   Integer totalWorkload,
    DegreeProgramResponseDto degree,
-   List<CourseResponseDto> courses
+   List<CoursesBySemesterTakenResponseDto> coursesBySemesterTaken,
+   List<CourseResponseDto> electives
 ) {}

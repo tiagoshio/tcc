@@ -28,7 +28,7 @@ public class CurriculumServiceImpl implements CurriculumService
 
     private boolean hoursMatchTotal(List<Course> courses, Integer totalNumHours)
     {
-        int sum = courses.stream().mapToInt(Course::getNumHours).sum();
+        int sum = courses.stream().mapToInt(Course::getWorkload).sum();
         return sum == totalNumHours;
     }
 
@@ -44,7 +44,7 @@ public class CurriculumServiceImpl implements CurriculumService
             .map(courseMapper::toEntity)
             .toList();
 
-        if(!this.hoursMatchTotal(courses, dto.totalNumHours()))
+        if(!this.hoursMatchTotal(courses, dto.totalWorkload()))
         {
             throw new TotalNumHoursDontMatchException
                 ("A soma da horas das disciplinas não corresponde com a carga horária total da grade.");
@@ -52,7 +52,7 @@ public class CurriculumServiceImpl implements CurriculumService
 
         var curriculum = new Curriculum();
         curriculum.setName(dto.name());
-        curriculum.setTotalNumHours(dto.totalNumHours());
+        curriculum.setTotalWorkload(dto.totalWorkload());
         curriculum.setDegree(degree);
         curriculum.setCourses(new HashSet<>(courses));
 

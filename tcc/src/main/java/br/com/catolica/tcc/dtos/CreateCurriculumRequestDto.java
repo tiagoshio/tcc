@@ -18,7 +18,7 @@ public record CreateCurriculumRequestDto
 
     @NotNull(message = "Carga horária total não pode ser nula.")
     @Min(value = 1, message = "Carga horária total deve ser maior que zero.")
-    Integer totalNumHours,
+    Integer totalWorkload,
 
     @NotNull(message = "ID do curso não pode ser nulo.")
     UUID degreeId,

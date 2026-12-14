@@ -43,7 +43,7 @@ public class CohortServiceImpl implements CohortService
         var curriculum = this.curriculumRepository.findById(dto.curriculumId())
             .orElseThrow(() -> new NotFoundException("Currículo não foi encontrado."));
 
-        this.semesterService.createSubsequentSemesters(entrySemester, degreeProgram.getNumSemesters());
+        this.semesterService.createSubsequentSemesters(entrySemester, degreeProgram.getDurationInSemesters());
 
         var cohort = new Cohort();
         cohort.setName("Turma %d.%d".formatted(entrySemester.getYear(), entrySemester.getSemester()));
